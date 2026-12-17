@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0d0b20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data: https://www.arcadeartwork.org; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src https://raw.githubusercontent.com; media-src blob: data:">
+<title>Famibox</title><link rel="icon" href="ICON_SRC">
+<style>/*STYLE*/</style></head><body class="empty">
+<header id="bar">
+<button id="brand" aria-label="ホーム"><img src="LOGO_SRC" alt="FAMIBOX"></button>
+<label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="検索" aria-label="ライブラリを検索"></label>
+<span class="spacer"></span>
+<button id="add" class="fc" data-icon="plus" aria-label="追加"></button>
+<button id="pref" class="icon" data-icon="settings" aria-label="設定"></button>
+<span id="winCtl" hidden><button id="wMin" class="icon" aria-label="最小化">_</button><button id="wMax" class="icon" aria-label="最大化">□</button><button id="wClose" class="icon" data-icon="close" aria-label="閉じる"></button></span>
+</header>
+<main id="app">
+<section id="welcome">
+<div class="hello">
+<h1 class="logo"><img src="LOGO_SRC" alt="FAMIBOX"></h1>
+<div class="startBtns">
+<label class="fcWrap"><button id="chooseStart" class="fc big" data-icon="plus" aria-label="NSF・ZIPを追加"></button><span>FILE</span></label>
+<label class="fcWrap"><button id="dirStart" class="fc big" data-icon="folder" aria-label="フォルダを追加"></button><span>FOLDER</span></label>
+</div>
+</div>
+</section>
+<aside id="shelf" class="pane">
+<div class="tabs"><button id="all" class="active" data-icon="cart" aria-label="ライブラリ"></button><button id="favs" data-icon="heart" aria-label="お気に入り"></button></div>
+<div class="shelfHead"><span id="count" class="en"></span><span class="spacer"></span>
+<label class="sort"><select id="sort" aria-label="並び替え"><option value="new">追加日順</option><option value="az">タイトル順</option><option value="count">曲数順</option></select><i data-icon="down"></i></label></div>
+<div id="albums" class="scroll"></div><div id="empty" hidden></div><button hidden id="nextPage" class="btn wide">もっと見る</button>
+</aside>
+<section id="center">
+<div id="viewArt"></div><canvas id="stars"></canvas>
+<div class="hero">
+<div id="jacket"></div>
+<div class="heroBody">
+<div class="caption en" id="playingLabel"><span class="bars"><b></b><b></b><b></b><b></b><b></b></span><span id="status" hidden></span></div>
+<h1 id="title"></h1><div id="artist"></div>
+<div id="nowTrack" class="en"></div>
+<div class="controls">
+<button id="heroPlay" class="btn gold big"><i data-icon="play"></i>再生</button>
+<button id="heart" class="icon" data-icon="heart" aria-label="お気に入りに追加"></button>
+<button id="expand" class="icon" data-icon="expand" aria-label="演奏画面"></button>
+<button id="more" class="icon" data-icon="more" aria-label="作品情報"></button>
+</div>
+</div>
+</div>
+<div id="exportBar">
+<div class="segments" id="fmt"><button data-fmt="wav">WAV</button><button data-fmt="mid">MIDI</button></div>
+<button id="export" class="icon gold" data-icon="save" aria-label="書き出し"></button><span id="exportTarget" class="en"></span><small id="exportNote" hidden></small>
+</div>
+<section id="stage"><canvas id="roll"></canvas></section>
+</section>
+<aside id="side" class="pane">
+<div class="tabs"><button id="tabTrack" class="active" data-icon="queue" aria-label="曲目"></button><button id="tabEdit" data-icon="tone" aria-label="音色と編曲"></button></div>
+<div id="trackPanel" class="scroll">
+<div class="trackHead"><span id="trackMeta" class="en"></span><button id="autoPick" class="icon" data-icon="star" aria-label="おすすめを自動選曲"></button></div>
+<div id="tracks"></div>
+</div>
+<div id="editPanel" class="scroll" hidden>
+<label>音色</label><div id="voices" class="segments"><button>木の響き</button><button>クラシック</button><button>クリスタル</button></div>
+<label class="formLine">編曲<select id="style"><option value="balanced">標準</option><option value="sparse">シンプル</option></select></label>
+<label class="formLine" title="3音以上の速い分散和音だけを和音にまとめます（試験）">和音化<input type="checkbox" id="arp"></label>
+<label class="formLine">主旋律<select id="lead"><option value="-1">自動判定</option><option value="0">矩形波 1</option><option value="1">矩形波 2</option><option value="2">三角波</option></select></label>
+<label class="formLine">移調<select id="key"></select></label>
+<label class="formLine">伴奏<output id="backVal"></output></label><input id="back" type="range" min="0" max="1.5" step=".01">
+<label class="formLine">余韻<output id="roomVal"></output></label><input id="room" type="range" min="0" max="1" step=".01">
+<div id="arrInfo"></div>
+<button id="defaultMusic" class="btn wide">初期値</button>
+</div>
+</aside>
+</main>
+<footer><div class="foot">
+<div id="mini"><div id="thumb"></div><div class="minText"><strong id="minTitle"></strong><small id="minArtist"></small></div></div>
+<div class="transport"><div class="buttons">
+<button class="icon" id="shuffle" data-icon="shuffle" aria-label="シャッフル"></button>
+<button class="icon" id="prev" data-icon="prev" aria-label="前の曲"></button>
+<button class="icon gold" id="play" data-icon="play" aria-label="再生"></button>
+<button class="icon" id="next" data-icon="next" aria-label="次の曲"></button>
+<button class="icon" id="repeat" data-icon="repeat" aria-label="リピート"></button>
+</div>
+<div class="timeline"><time id="position">0:00</time><input type="range" min="0" step=".01" max="1" value="0" id="seek" aria-label="再生位置"><time id="end">0:00</time></div>
+</div>
+<div class="right"><button id="speed" class="btn small en" title="再生速度">1.00×</button><button class="icon" id="mute" data-icon="volume" aria-label="ミュート"></button><input id="volume" type="range" min="0" max="1" step=".01" aria-label="音量"></div>
+</div></footer>
+<div id="veil" hidden><div><i data-icon="plus"></i>NSF・ZIP・フォルダを追加</div></div>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog"><div class="dialogHead"><h2 id="dialogTitle"></h2><span class="spacer"></span><button id="close" class="icon" data-icon="close" aria-label="閉じる"></button></div>
+<div id="panels">
+<div id="importPanel">
+<button class="drop" id="choose"><i data-icon="upload"></i><b>NSF・ZIP を選択</b><small>複数選択、ドラッグ＆ドロップにも対応</small></button>
+<button class="wide btn" id="dir"><i data-icon="folder"></i>フォルダごと読み込む</button>
+<p>ZIP は解凍せずに追加できます。楽曲データはこのアプリに保存されます。</p>
+<label class="formLine"><span>ジャケットを自動取得</span><input type="checkbox" id="autoArt"></label>
+<small>日本版を優先し、Libretro と Arcade Artwork で表紙を探します。日本版とは限りません。NSF 本体は送信しません。</small>
+</div>
+<div id="tempoPanel">
+<label class="formLine">再生速度<output id="rateVal"></output></label><input type="range" min=".5" max="2" step=".01" id="rate">
+<div class="segments" id="rates"><button>0.5×</button><button>0.75×</button><button>1×</button><button>1.25×</button><button>1.5×</button><button>2×</button></div><p>音程を保ったまま、演奏の速さを変えます。書き出しにも反映されます。</p>
+</div>
+<div id="morePanel"><div id="details"></div>
+<button id="fixName" class="btn wide">作品名・検索名を変更</button>
+<button id="pic" class="btn wide"><i data-icon="image"></i>ジャケットを選ぶ</button>
+<button id="retry" class="btn wide">ジャケットを再検索</button>
+<button id="remove" class="plain danger">ライブラリから削除</button>
+</div>
+<div id="renamePanel">
+<label>作品名<input class="field" id="newName" type="text" maxlength="95"></label>
+<label>ジャケットの検索名<input class="field" id="searchName" type="text" maxlength="95"></label>
+<small>英語名やローマ字表記に変更して検索できます。</small>
+<label class="formLine">現在の画像を外して再検索<input type="checkbox" id="refreshPic"></label>
+<button id="saveName" class="wide gold btn">保存</button></div>
+<div id="prefPanel">
+<label class="formLine">ジャケットを自動取得<input type="checkbox" id="online"></label>
+<small>GitHub の Libretro と Arcade Artwork の表紙を照合します。NSF 本体は送信しません。</small>
+<label class="formLine">連続再生<input type="checkbox" id="autoplay"></label>
+<label class="formLine">NSF の演奏上限<select id="limit"><option value="30">30 秒</option><option value="60">1 分</option><option value="90">1 分 30 秒</option><option value="120">2 分</option><option value="180">3 分</option></select></label>
+<small>曲の終わりに無音が続く場合は、上限より早く演奏を終えます。</small>
+<button id="retryAll" class="btn wide">未取得のジャケットを再検索</button>
+<p id="storage"></p><small>Space　再生・一時停止　/　← →　5秒移動<br>F　演奏画面　/　Esc　戻る</small>
+</div>
+</div></dialog>
+<input type="file" id="files" accept=".zip,.nsf" multiple hidden><input type="file" id="folder" webkitdirectory multiple hidden><input type="file" id="picture" accept="image/png,image/jpeg,image/webp" hidden>
+<script>/*SCRIPT*/</script></body></html>

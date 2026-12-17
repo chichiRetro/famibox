@@ -1,0 +1,61 @@
+Famibox   /   3.0
+
+Music Box instrument
+FluidR3 GM by Frank Wen, rendered for MIDI.js Soundfonts by gleitz and contributors.
+https://github.com/gleitz/midi-js-soundfonts
+https://github.com/gleitz/midi-js-soundfonts/tree/gh-pages/FluidR3_GM/music_box-mp3
+Creative Commons Attribution 3.0 United States (per MIDI.js Soundfonts).
+https://creativecommons.org/licenses/by/3.0/us/
+Modifications: 24 source pitches decoded, onset-trimmed, tuned and layered with
+synthesized metal tines, pin strikes and board resonances, then encoded as FLAC.
+3.0: each sample now starts at its single main strike (a second baked-in attack
+28-74 ms after the onset was removed); harmonics and decay are unchanged.
+
+Album name matching and cover sources
+https://github.com/libretro/libretro-database
+https://github.com/libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System
+https://www.arcadeartwork.org/index.php?/category/547
+The cover images remain the property of their respective rights holders.
+
+Design reference and optional MIDI destination
+https://github.com/qiao/openpiano
+This player runs independently. It does not include the OpenPiano renderer.
+
+NSF processor from @xromdev/nsf 0.1.0, taken from the supplied
+NSF-MusicBox-Windows distribution. The bundled core exposes the emulator
+to the new frame reader. The player and arrangement engine are separate.
+MIT License
+
+Copyright (c) 2026 Oleksandr Maksymov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Fonts
+DotGothic16 and Press Start 2P, SIL Open Font License 1.1 (see FONTS-OFL.txt).
+
+Artwork
+Background, logo, app icon and controller artwork generated with Google Gemini for Famibox.
+
+Windows shell
+Microsoft Edge WebView2 SDK 1.0.3856.49 (Microsoft.Web.WebView2.Core.dll,
+Microsoft.Web.WebView2.WinForms.dll, WebView2Loader.dll), redistributed as permitted
+by the Microsoft WebView2 SDK license. Requires the Microsoft Edge WebView2 Runtime.
+
+No game music or cover art is included. NSF files are read only from the user's own files.

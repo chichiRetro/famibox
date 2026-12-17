@@ -1,0 +1,17 @@
+#!/bin/bash
+# Famibox for Mac: opens the player in its own app window (Chrome / Edge / Brave / Chromium),
+# with a separate profile so the library is kept apart from normal browsing. Falls back to Safari.
+RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
+HTML="$RES/Famibox.html"
+enc(){ local LC_ALL=C s="$1" o="" c i; for ((i=0;i<${#s};i++)); do c="${s:i:1}"; case "$c" in [a-zA-Z0-9/._~-]) o+="$c";; *) printf -v c '%%%02X' "'$c"; o+="$c";; esac; done; printf '%s' "$o"; }
+URL="file://$(enc "$HTML")"
+PROFILE="$HOME/Library/Application Support/Famibox/Browser"
+mkdir -p "$PROFILE"
+for APP in "Google Chrome" "Microsoft Edge" "Brave Browser" "Chromium"; do
+  BIN="/Applications/$APP.app/Contents/MacOS/$APP"
+  [ -x "$BIN" ] || BIN="$HOME/Applications/$APP.app/Contents/MacOS/$APP"
+  if [ -x "$BIN" ]; then
+    exec "$BIN" --app="$URL" --user-data-dir="$PROFILE" --window-size=1360,900 --no-first-run --no-default-browser-check
+  fi
+done
+open -a Safari "$HTML" || open "$HTML"
