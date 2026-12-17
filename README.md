@@ -14,6 +14,8 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT-8e6e2a?style=flat-square">
 </p>
 
+<p align="center"><b>日本語</b> ・ <a href="README.en.md">English</a></p>
+
 <p align="center">
   <img src="docs/images/welcome.png" alt="Famibox の起動画面" width="860">
 </p>
